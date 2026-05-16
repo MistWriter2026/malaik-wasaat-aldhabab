@@ -1,0 +1,331 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نهاية الجزء الأول | ملاك وسط الضباب</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');
+    </style>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* التنسيقات العامة للعبة */
+        .game-container {
+            max-width: 500px;
+            margin: 20px auto;
+            text-align: center;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        .game-stats {
+            display: flex;
+            justify-content: space-between;
+            background: #16161d;
+            padding: 10px 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border: 1px solid #2d2d38;
+            color: #fff;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .stat-item span { color: #f1c40f; }
+
+        #road {
+            width: 360px;
+            height: 500px;
+            background: #1a1a24;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+            border: 4px solid #6c5ce7;
+            border-radius: 12px;
+            box-shadow: 0 0 30px rgba(108, 92, 231, 0.3);
+        }
+
+        .road-line {
+            width: 6px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.25);
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        #hero-car {
+            width: 45px;
+            height: 75px;
+            background: linear-gradient(180deg, #8e44ad, #6c5ce7);
+            position: absolute;
+            bottom: 20px;
+            left: 157px;
+            border-radius: 8px;
+            box-shadow: 0 0 20px #6c5ce7;
+            transition: left 0.1s ease-out;
+        }
+
+        #hero-car::before, #hero-car::after {
+            content: ''; position: absolute; top: -6px; width: 10px; height: 10px;
+            background: #00f6ff; border-radius: 50%; box-shadow: 0 0 15px #00f6ff, 0 0 30px #00f6ff;
+        }
+        #hero-car::before { left: 4px; }
+        #hero-car::after { right: 4px; }
+
+        .enemy-car {
+            width: 45px; height: 75px;
+            background: linear-gradient(180deg, #e74c3c, #c0392b);
+            position: absolute; top: -90px; border-radius: 8px; box-shadow: 0 0 15px #e74c3c;
+        }
+
+        .gold-coin {
+            width: 30px; height: 30px;
+            background: radial-gradient(circle, #ffe066, #f1c40f);
+            border: 2px solid #fff; border-radius: 50%; position: absolute; top: -50px;
+            box-shadow: 0 0 15px #f1c40f; display: flex; align-items: center; justify-content: center;
+            font-weight: 900; color: #000; font-size: 16px;
+            animation: bounceCoin 0.5s ease-in-out infinite alternate;
+        }
+        @keyframes bounceCoin { 0% { transform: scale(1); } 100% { transform: scale(1.15); } }
+
+        .phone-controls { margin-top: 20px; display: flex; justify-content: center; gap: 20px; }
+        .control-btn {
+            background: linear-gradient(135deg, #2c2c35, #16161d); color: #fff;
+            border: 2px solid #6c5ce7; padding: 15px 35px; font-size: 22px; font-weight: bold;
+            cursor: pointer; border-radius: 10px; user-select: none; box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        .control-btn:active { background: #6c5ce7; transform: scale(0.95); }
+
+        /* شاشة الفوز والنهاية الحزينة المؤثرة */
+        .victory-card {
+            display: none;
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 40px;
+            background: #111116;
+            border-radius: 16px;
+            border: 2px solid #2d2d38;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+            animation: slideUp 0.8s ease-out forwards;
+        }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* صندوق استطلاع الرأي التفاعلي الجديد */
+        .poll-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 25px;
+        }
+        .poll-question {
+            font-size: 20px;
+            color: #fff;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        .poll-options {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        .poll-btn {
+            background: #2d2d38;
+            color: #fff;
+            border: 1px solid #555;
+            padding: 10px 25px;
+            font-size: 16px;
+            font-family: 'Cairo', sans-serif;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+        .poll-btn:hover {
+            background: #6c5ce7;
+            border-color: #6c5ce7;
+        }
+
+        .shake { animation: shakeRoad 0.2s; }
+        @keyframes shakeRoad { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(-8px, 5px); } 75% { transform: translate(8px, -5px); } }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo">
+            <h2>ملاك وسط الضباب</h2>
+        </div>
+        <nav class="navbar">
+            <ul>
+                <li><a href="index.html">الفصل الاول</a></li>
+                <li><a href="chapter2.html">الشخصيات</a></li>
+                <li><a href="chapter3.html">الفصل الثالث</a></li>
+                <li><a href="end.html" class="active">النهاية</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        
+        <section class="game-container" id="playable-zone">
+            <div class="game-stats">
+                <div class="stat-item">الأموال المجمعة 💰: <span id="coin-score">0</span> / 15</div>
+                <div class="stat-item">السرعة الحالية ⚡: <span id="speed-indicator">100 كم/س</span></div>
+            </div>
+
+            <div id="road">
+                <div class="road-line" style="top: 0px;" id="line1"></div>
+                <div class="road-line" style="top: 140px;" id="line2"></div>
+                <div class="road-line" style="top: 280px;" id="line3"></div>
+                <div class="road-line" style="top: 420px;" id="line4"></div>
+                
+                <div id="hero-car"></div>
+                <div id="enemy" class="enemy-car"></div>
+                <div id="gold" class="gold-coin">$</div>
+            </div>
+
+            <div class="phone-controls">
+                <button class="control-btn" onclick="steerLeft()">◀ يسار</button>
+                <button class="control-btn" onclick="steerRight()">يمين ▶</button>
+            </div>
+        </section>
+
+        <section class="victory-card" id="victory-screen">
+            <h2 style="color: #d4af37; font-size: 38px; margin-bottom: 15px; font-weight: 900;">💔 خنجر الغدر قد أصاب الملكة...</h2>
+            <p style="font-size: 20px; color: #cccccc; line-height: 1.8;">لقد جمعت الأموال الكافية، لكن الضباب كان أسرع.. سقطت مملكة تالا في فخ الخيانة العظمى واختُطف الملاك هلن وسط صدمة الجميع.</p>
+            
+            <div style="background: linear-gradient(135deg, rgba(108,92,231,0.1), rgba(0,0,0,0.5)); border: 2px dashed #6c5ce7; padding: 25px; border-radius: 12px; margin: 25px 0;">
+                <h3 style="color: #6c5ce7; margin: 0 0 10px 0; font-size: 28px; font-weight: 800;">إلى اللقاء في فصل جديد 👋✨</h3>
+                <p style="margin: 0; color: #fff; font-size: 18px;">انتهى الجزء الأول من السلسلة الرسمية 2026. شكراً لقرائتكم ودعمكم الأسطوري.</p>
+            </div>
+
+            <div class="poll-box" id="poll-section">
+                <p class="poll-question">هل نالت الرواية إعجابك وتريد مني كتابة ونشر الجزء الثاني؟ 🤔🔥</p>
+                <div class="poll-options">
+                    <button class="poll-btn" onclick="submitVote('yes')">نعم، متشوق جداً! 😍</button>
+                    <button class="poll-btn" onclick="submitVote('no')">لا، لا داعي 💔</button>
+                </div>
+            </div>
+
+            <a href="index.html" class="next-chapter-btn" style="background-color: #2d2d38; display: inline-block; padding: 12px 30px; margin-top: 20px;">↩ العودة للرئيسية</a>
+        </section>
+
+    </main>
+
+    <footer class="main-footer">
+        <p>جميع الحقوق محفوظة لسلسلة ملاك وسط الضباب الادبية</p>
+    </footer>
+
+    <audio id="sound-coin" src="https://assets.mixkit.co/active_storage/sfx/2019/2019-84.wav"></audio>
+    <audio id="sound-crash" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-84.wav"></audio>
+    
+    <audio id="sad-end-music" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3" loop></audio>
+
+    <script>
+        const hero = document.getElementById('hero-car');
+        const enemy = document.getElementById('enemy');
+        const gold = document.getElementById('gold');
+        const road = document.getElementById('road');
+        const scoreUI = document.getElementById('coin-score');
+        const speedUI = document.getElementById('speed-indicator');
+        const playableZone = document.getElementById('playable-zone');
+        const victoryScreen = document.getElementById('victory-screen');
+        const sadMusic = document.getElementById('sad-end-music');
+
+        const lanes = [57, 157, 257];
+        let currentLaneIndex = 1;
+        let heroLeft = lanes[currentLaneIndex];
+        let enemyTop = -100; let enemyLeft = lanes[0];
+        let goldTop = -300; let goldLeft = lanes[2];
+        let collectedCoins = 0; let currentSpeed = 5;
+        let loopInterval;
+        let lineTops = [0, 140, 280, 420];
+
+        function syncHeroPosition() { hero.style.left = lanes[currentLaneIndex] + 'px'; heroLeft = lanes[currentLaneIndex]; }
+        function steerLeft() { if (currentLaneIndex > 0) { currentLaneIndex--; syncHeroPosition(); } }
+        function steerRight() { if (currentLaneIndex < 2) { currentLaneIndex++; syncHeroPosition(); } }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') steerLeft();
+            if (e.key === 'ArrowRight') steerRight();
+        });
+
+        function runGameLoop() {
+            for(let i=1; i<=4; i++) {
+                lineTops[i-1] += currentSpeed;
+                if(lineTops[i-1] > 500) lineTops[i-1] = -60;
+                document.getElementById('line' + i).style.top = lineTops[i-1] + 'px';
+            }
+
+            enemyTop += currentSpeed - 1;
+            if (enemyTop > 500) {
+                enemyTop = -100;
+                enemyLeft = lanes[Math.floor(Math.random() * lanes.length)];
+                enemy.style.left = enemyLeft + 'px';
+            }
+            enemy.style.top = enemyTop + 'px';
+
+            goldTop += currentSpeed;
+            if (goldTop > 500) { redeployGold(); }
+            gold.style.top = goldTop + 'px';
+
+            if (goldTop > 330 && goldTop < 410 && goldLeft === heroLeft) {
+                document.getElementById('sound-coin').currentTime = 0;
+                document.getElementById('sound-coin').play();
+                collectedCoins++;
+                scoreUI.innerText = collectedCoins;
+                currentSpeed += 0.8;
+                speedUI.innerText = Math.round(currentSpeed * 20) + " كم/س";
+                redeployGold();
+
+                // عند جمع 15 عملة ينتهي الجزء الأول وتعمل المؤثرات الجديدة
+                if (collectedCoins >= 15) {
+                    clearInterval(loopInterval);
+                    playableZone.style.display = 'none';
+                    victoryScreen.style.display = 'block';
+                    
+                    // تشغيل الموسيقى الحزينة فوراً وبشكل احترافي ومؤثر
+                    sadMusic.volume = 0.4;
+                    sadMusic.play();
+                }
+            }
+
+            if (enemyTop > 325 && enemyTop < 415 && enemyLeft === heroLeft) {
+                document.getElementById('sound-crash').currentTime = 0;
+                document.getElementById('sound-crash').play();
+                road.classList.add('shake');
+                setTimeout(() => road.classList.remove('shake'), 200);
+                alert("🚨 اصطدمت بحراس الضباب! تراجعت سرعتك وفقدت الذهب.");
+                collectedCoins = 0; currentSpeed = 5;
+                scoreUI.innerText = collectedCoins; speedUI.innerText = "100 كم/س";
+                enemyTop = -100; redeployGold();
+            }
+        }
+
+        function redeployGold() {
+            goldTop = -120;
+            goldLeft = lanes[Math.floor(Math.random() * lanes.length)];
+            while(goldLeft === enemyLeft) { goldLeft = lanes[Math.floor(Math.random() * lanes.length)]; }
+            gold.style.left = goldLeft + 'px';
+        }
+
+        // دالة معالجة التصويت في الاستطلاع التفاعلي
+        function submitVote(choice) {
+            const pollSection = document.getElementById('poll-section');
+            if(choice === 'yes') {
+                pollSection.innerHTML = `<p style="color: #2ecc71; font-weight: bold; font-size: 18px; margin: 10px 0;">🎉 شكراً لك! تصويتك وصل.. المتابعين يطالبون بالجزء الثاني بقوة، وسأبدأ العمل عليه من أجلك! ✍️🔥</p>`;
+            } else {
+                pollSection.innerHTML = `<p style="color: #e74c3c; font-weight: bold; font-size: 18px; margin: 10px 0;">شكراً على رأيك الصريح، سأحاول تحسين الأسلوب دائماً في أعمالي القادمة 🖤</p>`;
+            }
+        }
+
+        window.onload = () => {
+            syncHeroPosition();
+            enemy.style.left = enemyLeft + 'px';
+            gold.style.left = goldLeft + 'px';
+            loopInterval = setInterval(runGameLoop, 20);
+        };
+    </script>
+</body>
+</html>

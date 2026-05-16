@@ -1,0 +1,314 @@
+﻿* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', system-ui, sans-serif;
+}
+
+body {
+    background-color: #0b0b0d;
+    color: #f1f2f6;
+    line-height: 1.8;
+    overflow-x: hidden;
+}
+
+/* الهيدر المشترك */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background-color: #121216;
+    border-bottom: 2px solid #6c5ce7;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo h2 {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.navbar ul {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+.navbar a {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #a4b0be;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.navbar a:hover, .navbar a.active {
+    color: #a29bfe;
+}
+
+/* تنسيق أزرار التنقل بين الفصول */
+.navigation-btn-container {
+    margin-bottom: 30px;
+}
+
+.next-chapter-btn {
+    display: inline-block;
+    padding: 12px 24px;
+    background-color: #6c5ce7;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 8px;
+    transition: background 0.3s, transform 0.2s;
+    box-shadow: 0 4px 15px rgba(108, 92, 231, 0.4);
+}
+
+.next-chapter-btn:hover {
+    background-color: #5b4cc4;
+    transform: translateY(-2px);
+}
+
+/* تنسيق الفصل الاول (Hero Section) */
+.hero-container {
+    display: flex;
+    padding: 50px 8%;
+    gap: 50px;
+}
+
+.hero-images-sidebar {
+    flex: 0.8;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.image-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.image-title {
+    font-size: 0.85rem;
+    color: #a4b0be;
+    margin-bottom: 8px;
+}
+
+.novel-cover {
+    width: 100%;
+    max-width: 240px;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.7);
+    border: 1px solid #2d2d38;
+}
+
+.hero-text {
+    flex: 1.2;
+}
+
+.story-section {
+    margin-top: 40px;
+    background-color: #121216;
+    padding: 35px;
+    border-radius: 12px;
+    border: 1px solid #1c1c24;
+}
+
+.story-section h2 {
+    font-size: 1.8rem;
+    color: #ffffff;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #2d2d38;
+    padding-bottom: 10px;
+}
+
+.story-section p {
+    font-size: 1.15rem;
+    color: #ced6e0;
+    margin-bottom: 20px;
+    text-align: justify;
+}
+
+.english-version h2 {
+    border-bottom: 2px solid #2d2d38;
+}
+
+.english-version p {
+    color: #a4b0be;
+}
+
+/* تنسيق الفصل الثاني ورأس صفحة الشخصيات */
+.chapter-hero {
+    display: flex;
+    align-items: center;
+    padding: 60px 8%;
+    gap: 50px;
+    background: linear-gradient(180deg, #121216 0%, #0b0b0d 100%);
+}
+
+.chapter-cover-box {
+    flex: 0.8;
+}
+
+.chapter-img {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+    border: 1px solid #2d2d38;
+}
+
+.chapter-title-box {
+    flex: 1.2;
+}
+
+.chapter-title-box h1 {
+    font-size: 2.3rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 15px;
+}
+
+.chapter-intro {
+    font-size: 1.1rem;
+    color: #ced6e0;
+}
+
+/* شبكة كروت الشخصيات */
+.characters-section {
+    padding: 40px 8%;
+}
+
+.section-heading {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 40px;
+}
+
+.characters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 35px;
+}
+
+.character-card {
+    background-color: #121216;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    border: 1px solid #1c1c24;
+    transition: transform 0.3s, border-color 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.character-card:hover {
+    transform: translateY(-5px);
+    border-color: #6c5ce7;
+}
+
+.card-image-wrapper {
+    width: 100%;
+    height: 360px;
+    overflow: hidden;
+}
+
+.char-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-info {
+    padding: 20px;
+    flex-grow: 1;
+}
+
+.card-info h3 {
+    font-size: 1.2rem;
+    color: #ffffff;
+    margin-bottom: 12px;
+    font-weight: 700;
+}
+
+.card-info p {
+    font-size: 0.95rem;
+    color: #a4b0be;
+    text-align: justify;
+}
+
+/* قسم الخاتمة أسفل الصفحة */
+.chapter-footer-summary {
+    padding: 60px 8%;
+    background-color: #121216;
+    margin-top: 50px;
+    border-top: 1px solid #1c1c24;
+}
+
+.footer-summary-grid {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+.summary-text-box {
+    flex: 1.2;
+}
+
+.summary-text-box h2 {
+    font-size: 1.8rem;
+    color: #ffffff;
+    margin-bottom: 15px;
+}
+
+.summary-text-box .quote {
+    font-style: italic;
+    color: #a29bfe;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+}
+
+.summary-text-box p {
+    font-size: 1.05rem;
+    color: #ced6e0;
+}
+
+.summary-image-box {
+    flex: 0.8;
+}
+
+.summary-img {
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+    border: 1px solid #2d2d38;
+}
+
+/* تذييل النهاية المشترك */
+.main-footer {
+    text-align: center;
+    padding: 25px;
+    background-color: #0c0c0f;
+    font-size: 0.9rem;
+    color: #57606f;
+    border-top: 1px solid #1c1c24;
+}
+
+/* التوافق مع الشاشات الصغيرة والهواتف */
+@media (max-width: 992px) {
+    .hero-container, .chapter-hero, .footer-summary-grid {
+        flex-direction: column;
+        text-align: center;
+    }
+    .novel-cover, .chapter-img, .summary-img {
+        max-width: 220px;
+    }
+}
